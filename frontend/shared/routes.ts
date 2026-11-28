@@ -54,6 +54,20 @@ export const SITE_PAGES: SitePage[] = [
   },
 ]
 
+/**
+ * Portadas públicas de las apps (la raíz de cada subdominio sin sesión): están en otro host, pero van en
+ * este sitemap para enviar uno solo a Search Console. Vale porque el robots.txt de cada app apunta aquí
+ * (protocolo de sitemaps, envío entre hosts) y porque la propiedad de dominio heavnd.com los cubre a todos.
+ * No llevan lastmod: el build de la landing no tiene la historia de los otros repositorios.
+ * Mantener en sintonía con APPS de app/utils/apps.ts.
+ */
+export const APP_HOMES = [
+  'https://choosd.heavnd.com/',
+  'https://meald.heavnd.com/',
+  'https://togethrd.heavnd.com/',
+  'https://simplfd.heavnd.com/',
+]
+
 export function prefixedPath(path: string, code: SiteLocale) {
   if (code === 'es') return path
   return path === '/' ? `/${code}` : `/${code}${path}`
