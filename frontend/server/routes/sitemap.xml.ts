@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { SITE, pageLocales, pagePath, SITE_PAGES, type SitePage } from '../../shared/routes'
+import { APP_HOMES, SITE, pageLocales, pagePath, SITE_PAGES, type SitePage } from '../../shared/routes'
 
 /**
  * Fecha (YYYY-MM-DD) del último commit que tocó los ficheros de la página. Es lo que Google quiere en
@@ -17,7 +17,7 @@ function lastModified(page: SitePage): string | undefined {
 }
 
 // Sitemap generado en el prerender a partir de shared/routes.ts: cada página en cada idioma en que existe,
-// con sus alternativas hreflang (las mismas que declara la página en su <head>).
+// con sus alternativas hreflang (las mismas que declara la página en su <head>), y las portadas de las apps.
 export default defineEventHandler((event) => {
   const urls = SITE_PAGES.flatMap((page) => {
     const locales = pageLocales(page)
@@ -36,11 +36,15 @@ export default defineEventHandler((event) => {
     ].join('\n'))
   })
 
+  // La portada de cada app es una sola URL para los tres idiomas (el idioma lo elige el navegador): sin hreflang.
+  const apps = APP_HOMES.map(loc => `  <url>\n    <loc>${loc}</loc>\n  </url>`)
+
   setHeader(event, 'Content-Type', 'application/xml; charset=utf-8')
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...urls,
+    ...apps,
     '</urlset>',
     '',
   ].join('\n')
