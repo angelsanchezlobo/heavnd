@@ -8,6 +8,10 @@
     <div class="rotate-1"><MockMeald /></div>
     <div class="-rotate-1"><MockShopping /></div>
   </template>
+  <template v-else-if="id === 'progrsd'">
+    <div class="rotate-1"><MockProgrsd /></div>
+    <div class="-rotate-1"><MockProgrsdProgress /></div>
+  </template>
   <template v-else-if="id === 'simplfd'">
     <div class="-rotate-1"><MockSimplfd /></div>
     <div class="rotate-1"><MockSimplfdSplit /></div>

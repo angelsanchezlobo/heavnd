@@ -1,6 +1,6 @@
 <template>
   <div>
-    <!-- Portada: titular y las cuatro apps a la vista, sobre halos con sus colores. -->
+    <!-- Portada: titular y las cinco apps a la vista, sobre halos con sus colores. -->
     <section class="relative isolate overflow-hidden">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div class="absolute -top-48 right-[-12%] size-[44rem] rounded-full bg-accent/25 blur-3xl dark:bg-accent/10" />
@@ -46,7 +46,7 @@
         </div>
 
         <!-- Acceso directo a cada app, sin tener que bajar hasta su historia. -->
-        <ul class="grid gap-3 pb-20 sm:grid-cols-2 lg:grid-cols-4">
+        <ul class="grid gap-3 pb-20 sm:grid-cols-2 lg:grid-cols-5">
           <li v-for="app in APPS" :key="app.id">
             <NuxtLink
               :to="localePath(`/${app.id}`)"
@@ -97,7 +97,7 @@
     <section id="workshop" class="scroll-mt-14 py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHead number="03" :title="t('workshop.title')" :intro="t('workshop.intro')" />
-        <div class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <div v-for="app in APPS" :key="app.id" class="reveal card p-6">
             <div class="flex items-center gap-3">
               <AppIcon :glyph="app.glyph" :fill-class="app.icon.fill" :bg="app.icon.bg" size-class="size-9" />

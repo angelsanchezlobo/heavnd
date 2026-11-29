@@ -32,6 +32,7 @@ const APPS = {
   choosd: { name: 'Choosd', accent: '#93a9fc', icon: { bg: '#93a9fc', fill: ICON_INK }, glyph: 'M25.75 14.3A9.9 9.9 0 1 0 15.3 25.88V14.3ZM15.8 25.9V23.5C15.8 20.6 18.1 18.3 21.5 18.3H25.63A9.9 9.9 0 0 1 15.8 25.9Z' },
   meald: { name: 'Meald', accent: '#c1e5bc', icon: { bg: '#c1e5bc', fill: ICON_INK }, glyph: 'M5.7 6.6A10 8.7 0 0 1 15.7 15.3V25.4H5.7ZM26.3 6.6A10 8.7 0 0 0 16.3 15.3V25.4H26.3Z' },
   simplfd: { name: 'Simplfd', accent: '#85cece', icon: { bg: '#85cece', fill: ICON_INK }, glyph: 'M13.6 6.2H26C26 11.5 23.5 15.17 18.5 15.17H15.82V16.55L13.6 16.4A5.1 5.1 0 0 1 8.5 11.3A5.1 5.1 0 0 1 13.6 6.2ZM6.27 16.95H16.18V15.55H18.8A5.15 5.15 0 0 1 18.8 25.85H6.27Z' },
+  progrsd: { name: 'Progrsd', accent: '#fcc98f', icon: { bg: '#fcc98f', fill: ICON_INK }, glyph: 'M6 25.5V19.5H12V13.5H18V7.5H26V25.5Z' },
   togethrd: { name: 'Togethrd', accent: '#fbbdd0', icon: { bg: '#fbbdd0', fill: ICON_INK }, glyph: 'M4.95 6.65H11.82A3.76 4 0 0 1 15.58 10.65V25.35H10.59V14.05A5.64 7.4 0 0 1 4.95 6.65ZM27.05 6.65H20.18A3.76 4 0 0 0 16.42 10.65V25.35H21.41V14.05A5.64 7.4 0 0 0 27.05 6.65Z' },
 }
 const HEAVND_GLYPH = 'M6.9 6.75A8.5 8.5 0 0 1 15.4 15.25V25.25H6.9ZM25.1 6.75A9.25 9.25 0 0 0 25.1 25.25Z'
@@ -89,6 +90,16 @@ const CARDS = [
       es: { title: 'Ordena <em>tu dinero.</em>', text: 'Tus gastos y los compartidos con el piso, la pareja o un viaje, sin conectar el banco.' },
       en: { title: 'Sort out <em>your money.</em>', text: 'Your spending and what you share with flatmates, a partner or a trip, without linking your bank.' },
       ca: { title: 'Endreça <em>els teus diners.</em>', text: 'Les teves despeses i les compartides amb el pis, la parella o un viatge, sense connectar el banc.' },
+    },
+  },
+  {
+    file: 'progrsd',
+    label: 'Progrsd · heavnd.com',
+    ...APPS.progrsd,
+    copy: {
+      es: { title: 'Entrena <em>hacia tu objetivo.</em>', text: 'Pega tu plan, entrena con cada serie ya rellena y mira cómo avanzas. Sin rachas ni ruido.' },
+      en: { title: 'Train <em>toward your goal.</em>', text: 'Paste your plan, train with every set already filled in and see your progress. No streaks, no noise.' },
+      ca: { title: 'Entrena <em>cap al teu objectiu.</em>', text: 'Enganxa el teu pla, entrena amb cada sèrie ja plena i mira com avances. Sense ratxes ni soroll.' },
     },
   },
 ]
