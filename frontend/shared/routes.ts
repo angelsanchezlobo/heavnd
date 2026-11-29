@@ -30,6 +30,7 @@ export const SITE_PAGES: SitePage[] = [
   { id: 'meald', paths: everywhere('/meald'), sources: APP_SOURCES },
   { id: 'togethrd', paths: everywhere('/togethrd'), sources: APP_SOURCES },
   { id: 'simplfd', paths: everywhere('/simplfd'), sources: APP_SOURCES },
+  { id: 'progrsd', paths: everywhere('/progrsd'), sources: APP_SOURCES },
   // Formulario de contacto (app/components/ContactPage.vue), con la ruta traducida.
   {
     id: 'contact',
@@ -59,7 +60,8 @@ export const SITE_PAGES: SitePage[] = [
  * este sitemap para enviar uno solo a Search Console. Vale porque el robots.txt de cada app apunta aquí
  * (protocolo de sitemaps, envío entre hosts) y porque la propiedad de dominio heavnd.com los cubre a todos.
  * No llevan lastmod: el build de la landing no tiene la historia de los otros repositorios.
- * Mantener en sintonía con APPS de app/utils/apps.ts.
+ * Mantener en sintonía con APPS de app/utils/apps.ts. Progrsd no está: no tiene portada pública (sin sesión,
+ * la raíz lleva al login).
  */
 export const APP_HOMES = [
   'https://choosd.heavnd.com/',

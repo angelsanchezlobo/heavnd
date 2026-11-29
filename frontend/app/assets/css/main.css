@@ -7,7 +7,7 @@
 
 /*
  * Tokens semánticos, los mismos que en las apps: nunca black/white directamente.
- * accent es el de la marca (el lila del icono); accent-strong, el mismo oscurecido para texto e iconos sobre papel; cada app conserva el suyo (choosd, meald, togethrd, simplfd), el pastel de su icono, el mismo que usa
+ * accent es el de la marca (el lila del icono); accent-strong, el mismo oscurecido para texto e iconos sobre papel; cada app conserva el suyo (choosd, meald, togethrd, simplfd, progrsd), el pastel de su icono, el mismo que usa
  * la app para actuar, con su on-* (tinta) para lo que va encima y su *-strong para texto, iconos y bordes, como en cada app.
  * night/night-ink son el bloque invertido del manifiesto: no cambian con el tema.
  *
@@ -36,6 +36,9 @@
   --color-simplfd: #85cece;
   --color-simplfd-strong: #17797a;
   --color-on-simplfd: #14211f;
+  --color-progrsd: #fcc98f;
+  --color-progrsd-strong: #9a4f0e;
+  --color-on-progrsd: #221d18;
   --color-night: #111114;
   --color-night-ink: #ececef;
 }
@@ -54,6 +57,8 @@
   --color-on-togethrd: #1a1214;
   --color-simplfd-strong: #85cece;
   --color-on-simplfd: #0b1f1d;
+  --color-progrsd-strong: #fcc98f;
+  --color-on-progrsd: #1d150e;
   color-scheme: dark;
 }
 

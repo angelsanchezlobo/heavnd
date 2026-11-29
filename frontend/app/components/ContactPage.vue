@@ -78,7 +78,7 @@ import { FetchError } from 'ofetch'
  * el mensaje por correo al buzón del tema (contact@, el de cada app, privacy@ o security@) con Reply-To a
  * quien escribe. ?topic=choosd (o cualquier otro tema) lo deja elegido al llegar.
  */
-const TOPICS = ['GENERAL', 'CHOOSD', 'MEALD', 'TOGETHRD', 'SIMPLFD', 'PRIVACY', 'SECURITY'] as const
+const TOPICS = ['GENERAL', 'CHOOSD', 'MEALD', 'TOGETHRD', 'SIMPLFD', 'PROGRSD', 'PRIVACY', 'SECURITY'] as const
 type Topic = (typeof TOPICS)[number]
 
 const MAILBOXES = computed(() => [

@@ -4,7 +4,7 @@
  * Los textos viven en locales: apps.<id> (historia), workshop.<id> (hoja de ruta).
  */
 export interface HeavndApp {
-  id: 'choosd' | 'meald' | 'togethrd' | 'simplfd'
+  id: 'choosd' | 'meald' | 'togethrd' | 'simplfd' | 'progrsd'
   name: string
   url: string
   /** Clases del color de acento (token de main.css), ya resueltas para que Tailwind las detecte. */
@@ -15,7 +15,7 @@ export interface HeavndApp {
   steps: string[]
   facts: string[]
   roadmap: { next: string[], exploring: string[] }
-  /** Página propia (/choosd, /meald, /togethrd, /simplfd): textos en product.<id>. */
+  /** Página propia (/choosd, /meald, /togethrd, /simplfd, /progrsd): textos en product.<id>. */
   page: {
     signupUrl: string
     loginUrl: string
@@ -122,6 +122,27 @@ export const APPS: HeavndApp[] = [
       cases: ['flat', 'couple', 'trip', 'personal'],
       features: ['sections', 'quick', 'budget', 'spaces', 'split', 'balances', 'mine', 'rules', 'import', 'people', 'roles', 'everywhere'],
       faq: ['free', 'bank', 'install', 'share', 'privacy', 'data', 'languages', 'contact'],
+      // Gratis del todo, sin plan Pro preparado.
+      pro: false,
+      freemium: { free: [], pro: [] },
+    },
+  },
+  {
+    id: 'progrsd',
+    name: 'Progrsd',
+    url: 'https://progrsd.heavnd.com',
+    accent: { bg: 'bg-progrsd-strong', text: 'text-progrsd-strong', tint: 'bg-progrsd/40 dark:bg-progrsd/15', border: 'border-progrsd-strong' },
+    glyph: 'M6 25.5V19.5H12V13.5H18V7.5H26V25.5Z',
+    icon: { bg: '#fcc98f', fill: 'text-[#141019]' },
+    steps: ['plan', 'today', 'train', 'progress'],
+    facts: ['tap', 'offline', 'noise'],
+    roadmap: { next: ['meald'], exploring: ['watch'] },
+    page: {
+      signupUrl: 'https://progrsd.heavnd.com/register',
+      loginUrl: 'https://progrsd.heavnd.com/login',
+      cases: ['coach', 'exam', 'switch', 'memory'],
+      features: ['import', 'flexible', 'today', 'newPlan', 'templates', 'exercises', 'workout', 'offline', 'progression', 'goals', 'records', 'body', 'calendar', 'transfer', 'prefs', 'everywhere'],
+      faq: ['free', 'install', 'plan', 'offline', 'apps', 'social', 'data', 'languages', 'contact'],
       // Gratis del todo, sin plan Pro preparado.
       pro: false,
       freemium: { free: [], pro: [] },
