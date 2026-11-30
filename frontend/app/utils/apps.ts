@@ -10,6 +10,11 @@ export interface HeavndApp {
   /** Clases del color de acento (token de main.css), ya resueltas para que Tailwind las detecte. */
   accent: { bg: string, text: string, tint: string, border: string }
   glyph: string
+  /**
+   * Perfiles de la app fuera de heavnd.com (redes, Product Hunt, AlternativeTo…), con el nombre exacto.
+   * Van en sameAs de su WebApplication: le dicen a Google que el nombre es una marca y no una errata.
+   */
+  sameAs?: string[]
   /** Fondo y color del glifo del icono, fijos: los del favicon de la app. */
   icon: { bg: string, fill: string }
   steps: string[]

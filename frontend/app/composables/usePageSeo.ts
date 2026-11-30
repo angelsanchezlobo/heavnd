@@ -53,6 +53,12 @@ export const LD_IDS = {
   logo: `${SITE}/#logo`,
 }
 
+/**
+ * Perfiles de Heavnd fuera de heavnd.com (redes, GitHub…). Van en sameAs de la organización; los de cada
+ * app, en APPS[].sameAs.
+ */
+const ORGANIZATION_SAME_AS: string[] = []
+
 /** Heavnd como organización: la misma en todas las páginas, con su logo (lo pide Google para el panel de marca). */
 function organizationNode(): JsonLd {
   return {
@@ -63,6 +69,7 @@ function organizationNode(): JsonLd {
     logo: { '@type': 'ImageObject', '@id': LD_IDS.logo, url: `${SITE}/icon-512.png`, contentUrl: `${SITE}/icon-512.png`, width: 512, height: 512, caption: 'Heavnd' },
     image: { '@id': LD_IDS.logo },
     description: t('seo.home.description'),
+    ...(ORGANIZATION_SAME_AS.length ? { sameAs: ORGANIZATION_SAME_AS } : {}),
   }
 }
 
@@ -206,7 +213,9 @@ export function useAppPageSeo(app: HeavndApp) {
         '@type': 'WebApplication',
         '@id': appEntityId(app),
         name: app.name,
-        alternateName: t(`product.${app.id}.metaTitle`),
+        // Lo que la gente escribe en el buscador. Ayuda a que Google lo trate como marca y no lo corrija.
+        alternateName: [`${app.name} app`],
+        ...(app.sameAs?.length ? { sameAs: app.sameAs } : {}),
         url: app.url,
         mainEntityOfPage: { '@id': `${pageUrl(app.id)}#webpage` },
         description: t(`product.${app.id}.metaDescription`),
