@@ -137,7 +137,7 @@ export const APPS: HeavndApp[] = [
     name: 'Progrsd',
     url: 'https://progrsd.heavnd.com',
     accent: { bg: 'bg-progrsd-strong', text: 'text-progrsd-strong', tint: 'bg-progrsd/40 dark:bg-progrsd/15', border: 'border-progrsd-strong' },
-    glyph: 'M7.64 6.31H19.4C23 6.31 25.37 9.1 25.37 11.7C25.37 15.1 23.6 17.16 20.6 17.16H16.6C13.6 17.16 10.2 17.9 7.64 20.72ZM7.64 25.63V23.2C8.1 20.4 10.6 18.29 14.2 18.29H20.8C20.1 22.4 17.4 25.63 13.4 25.63Z',
+    glyph: 'M7.64 6.31H19.4C23 6.31 25.37 9.1 25.37 11.7C25.37 15.1 23.6 18.63 20.6 18.63H12.89C9.61 18.63 8.01 20.02 7.64 21.66ZM7.64 25.63V23.69C8.01 21.45 10.01 19.76 12.89 19.76H18.17C17.61 23.05 15.45 25.63 12.25 25.63Z',
     icon: { bg: '#fcbb93', fill: 'text-[#141019]' },
     steps: ['plan', 'today', 'train', 'progress'],
     facts: ['tap', 'offline', 'noise'],
