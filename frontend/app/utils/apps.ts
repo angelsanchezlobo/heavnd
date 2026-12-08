@@ -146,7 +146,7 @@ export const APPS: HeavndApp[] = [
       signupUrl: 'https://progrsd.heavnd.com/register',
       loginUrl: 'https://progrsd.heavnd.com/login',
       cases: ['coach', 'exam', 'switch', 'memory'],
-      features: ['import', 'flexible', 'today', 'newPlan', 'templates', 'exercises', 'workout', 'offline', 'progression', 'goals', 'records', 'body', 'calendar', 'transfer', 'prefs', 'everywhere'],
+      features: ['import', 'flexible', 'today', 'newPlan', 'templates', 'exercises', 'variants', 'workout', 'cardio', 'offline', 'progression', 'goals', 'records', 'body', 'calendar', 'print', 'transfer', 'prefs', 'everywhere'],
       faq: ['free', 'install', 'plan', 'offline', 'apps', 'social', 'data', 'languages', 'contact'],
       // Gratis del todo, sin plan Pro preparado.
       pro: false,
