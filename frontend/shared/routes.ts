@@ -31,6 +31,7 @@ export const SITE_PAGES: SitePage[] = [
   { id: 'togethrd', paths: everywhere('/togethrd'), sources: APP_SOURCES },
   { id: 'simplfd', paths: everywhere('/simplfd'), sources: APP_SOURCES },
   { id: 'progrsd', paths: everywhere('/progrsd'), sources: APP_SOURCES },
+  { id: 'repasd', paths: everywhere('/repasd'), sources: APP_SOURCES },
   // Formulario de contacto (app/components/ContactPage.vue), con la ruta traducida.
   {
     id: 'contact',
@@ -68,6 +69,7 @@ export const APP_HOMES = [
   'https://meald.heavnd.com/',
   'https://togethrd.heavnd.com/',
   'https://simplfd.heavnd.com/',
+  'https://repasd.heavnd.com/',
 ]
 
 export function prefixedPath(path: string, code: SiteLocale) {

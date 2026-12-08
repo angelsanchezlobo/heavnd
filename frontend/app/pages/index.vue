@@ -1,6 +1,6 @@
 <template>
   <div>
-    <!-- Portada: titular y las cinco apps a la vista, sobre halos con sus colores. -->
+    <!-- Portada: titular y las seis apps a la vista, sobre halos con sus colores. -->
     <section class="relative isolate overflow-hidden">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div class="absolute -top-48 right-[-12%] size-[44rem] rounded-full bg-accent/25 blur-3xl dark:bg-accent/10" />
@@ -46,7 +46,7 @@
         </div>
 
         <!-- Acceso directo a cada app, sin tener que bajar hasta su historia. -->
-        <ul class="grid gap-3 pb-20 sm:grid-cols-2 lg:grid-cols-5">
+        <ul class="grid gap-3 pb-20 sm:grid-cols-2 lg:grid-cols-3">
           <li v-for="app in APPS" :key="app.id">
             <NuxtLink
               :to="localePath(`/${app.id}`)"

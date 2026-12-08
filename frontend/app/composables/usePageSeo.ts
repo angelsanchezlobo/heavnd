@@ -179,6 +179,7 @@ const CATEGORIES: Record<HeavndApp['id'], string> = {
   togethrd: 'LifestyleApplication',
   simplfd: 'FinanceApplication',
   progrsd: 'HealthApplication',
+  repasd: 'EducationalApplication',
 }
 
 /** @id de la app como entidad (WebApplication), para referenciarla desde sus subpáginas. */

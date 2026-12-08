@@ -33,6 +33,7 @@ const APPS = {
   meald: { name: 'Meald', accent: '#c1e5bc', icon: { bg: '#c1e5bc', fill: ICON_INK }, glyph: 'M5.7 6.6A10 8.7 0 0 1 15.7 15.3V25.4H5.7ZM26.3 6.6A10 8.7 0 0 0 16.3 15.3V25.4H26.3Z' },
   simplfd: { name: 'Simplfd', accent: '#85cece', icon: { bg: '#85cece', fill: ICON_INK }, glyph: 'M13.6 6.2H26C26 11.5 23.5 15.17 18.5 15.17H15.82V16.55L13.6 16.4A5.1 5.1 0 0 1 8.5 11.3A5.1 5.1 0 0 1 13.6 6.2ZM6.27 16.95H16.18V15.55H18.8A5.15 5.15 0 0 1 18.8 25.85H6.27Z' },
   progrsd: { name: 'Progrsd', accent: '#fcbb93', icon: { bg: '#fcbb93', fill: ICON_INK }, glyph: 'M7.64 6.31H19.4C23 6.31 25.37 9.1 25.37 11.7C25.37 15.1 23.6 18.63 20.6 18.63H12.89C9.61 18.63 8.01 20.02 7.64 21.66ZM7.64 25.63V23.69C8.01 21.45 10.01 19.76 12.89 19.76H18.17C17.61 23.05 15.45 25.63 12.25 25.63Z' },
+  repasd: { name: 'Repasd', accent: '#fbeba0', icon: { bg: '#fbeba0', fill: '#181119' }, glyph: 'M7.22 6.04H18.93A5.86 5.86 0 0 1 18.93 17.77H14.51V25.96H7.22ZM15.22 18.36A9.56 7.6 0 0 1 24.78 25.96H15.22Z' },
   togethrd: { name: 'Togethrd', accent: '#fbbdd0', icon: { bg: '#fbbdd0', fill: ICON_INK }, glyph: 'M4.95 6.65H11.82A3.76 4 0 0 1 15.58 10.65V25.35H10.59V14.05A5.64 7.4 0 0 1 4.95 6.65ZM27.05 6.65H20.18A3.76 4 0 0 0 16.42 10.65V25.35H21.41V14.05A5.64 7.4 0 0 0 27.05 6.65Z' },
 }
 const HEAVND_GLYPH = 'M6.9 6.75A8.5 8.5 0 0 1 15.4 15.25V25.25H6.9ZM25.1 6.75A9.25 9.25 0 0 0 25.1 25.25Z'
@@ -100,6 +101,16 @@ const CARDS = [
       es: { title: 'Entrena <em>hacia tu objetivo.</em>', text: 'Pega tu plan, entrena con cada serie ya rellena y mira cómo avanzas. Sin rachas ni ruido.' },
       en: { title: 'Train <em>toward your goal.</em>', text: 'Paste your plan, train with every set already filled in and see your progress. No streaks, no noise.' },
       ca: { title: 'Entrena <em>cap al teu objectiu.</em>', text: 'Enganxa el teu pla, entrena amb cada sèrie ja plena i mira com avances. Sense ratxes ni soroll.' },
+    },
+  },
+  {
+    file: 'repasd',
+    label: 'Repasd · heavnd.com',
+    ...APPS.repasd,
+    copy: {
+      es: { title: 'Tests que se <em>repasan solos.</em>', text: 'Sube tus tests, practica por temas y repasa lo que fallas justo antes de olvidarlo.' },
+      en: { title: 'Tests that <em>review themselves.</em>', text: 'Upload your tests, practise by topic and review what you miss just before you forget it.' },
+      ca: { title: 'Tests que es <em>repassen sols.</em>', text: 'Puja els teus tests, practica per temes i repassa el que falles just abans d’oblidar-ho.' },
     },
   },
 ]

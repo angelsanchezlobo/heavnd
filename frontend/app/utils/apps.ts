@@ -4,7 +4,7 @@
  * Los textos viven en locales: apps.<id> (historia), workshop.<id> (hoja de ruta).
  */
 export interface HeavndApp {
-  id: 'choosd' | 'meald' | 'togethrd' | 'simplfd' | 'progrsd'
+  id: 'choosd' | 'meald' | 'togethrd' | 'simplfd' | 'progrsd' | 'repasd'
   name: string
   url: string
   /** Clases del color de acento (token de main.css), ya resueltas para que Tailwind las detecte. */
@@ -20,7 +20,7 @@ export interface HeavndApp {
   steps: string[]
   facts: string[]
   roadmap: { next: string[], exploring: string[] }
-  /** Página propia (/choosd, /meald, /togethrd, /simplfd, /progrsd): textos en product.<id>. */
+  /** Página propia (/choosd, /meald, /togethrd, /simplfd, /progrsd, /repasd): textos en product.<id>. */
   page: {
     signupUrl: string
     loginUrl: string
@@ -148,6 +148,27 @@ export const APPS: HeavndApp[] = [
       cases: ['coach', 'exam', 'switch', 'memory'],
       features: ['import', 'flexible', 'today', 'newPlan', 'templates', 'exercises', 'workout', 'offline', 'progression', 'goals', 'records', 'body', 'calendar', 'transfer', 'prefs', 'everywhere'],
       faq: ['free', 'install', 'plan', 'offline', 'apps', 'social', 'data', 'languages', 'contact'],
+      // Gratis del todo, sin plan Pro preparado.
+      pro: false,
+      freemium: { free: [], pro: [] },
+    },
+  },
+  {
+    id: 'repasd',
+    name: 'Repasd',
+    url: 'https://repasd.heavnd.com',
+    accent: { bg: 'bg-repasd-strong', text: 'text-repasd-strong', tint: 'bg-repasd/40 dark:bg-repasd/15', border: 'border-repasd-strong' },
+    glyph: 'M7.22 6.04H18.93A5.86 5.86 0 0 1 18.93 17.77H14.51V25.96H7.22ZM15.22 18.36A9.56 7.6 0 0 1 24.78 25.96H15.22Z',
+    icon: { bg: '#fbeba0', fill: 'text-[#181119]' },
+    steps: ['material', 'test', 'review', 'next'],
+    facts: ['device', 'offline', 'noise'],
+    roadmap: { next: ['mock', 'cards'], exploring: ['offline', 'push'] },
+    page: {
+      signupUrl: 'https://repasd.heavnd.com/register',
+      loginUrl: 'https://repasd.heavnd.com/login',
+      cases: ['exam', 'syllabus', 'course', 'time'],
+      features: ['upload', 'syllabus', 'check', 'topicTest', 'custom', 'doubt', 'review', 'next', 'study', 'blocks', 'progress', 'prompts', 'offline', 'sync', 'everywhere'],
+      faq: ['free', 'install', 'material', 'questions', 'ai', 'offline', 'data', 'languages', 'contact'],
       // Gratis del todo, sin plan Pro preparado.
       pro: false,
       freemium: { free: [], pro: [] },

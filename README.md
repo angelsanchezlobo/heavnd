@@ -2,7 +2,7 @@
 
 Landing de la marca en [heavnd.com](https://heavnd.com): qué es Heavnd y acceso a cada app
 ([Choosd](https://choosd.heavnd.com), [Meald](https://meald.heavnd.com), [Togethrd](https://togethrd.heavnd.com),
-[Simplfd](https://simplfd.heavnd.com), [Progrsd](https://progrsd.heavnd.com)).
+[Simplfd](https://simplfd.heavnd.com), [Progrsd](https://progrsd.heavnd.com), [Repasd](https://repasd.heavnd.com)).
 
 Nuxt 4 + Tailwind 4, prerenderizada con `nuxt generate`. Sin backend: nginx sirve los estáticos.
 Tokens de diseño e i18n (es/en/ca) copiados de las apps.

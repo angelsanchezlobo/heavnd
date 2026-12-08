@@ -17,16 +17,17 @@
 </template>
 
 <script setup lang="ts">
-import { MockChoosd, MockMeald, MockProgrsd, MockSimplfd, MockTogethrdPlan } from '#components'
+import { MockChoosd, MockMeald, MockProgrsd, MockRepasd, MockSimplfd, MockTogethrdPlan } from '#components'
 import type { HeavndApp } from '~/utils/apps'
 
 const app = (id: HeavndApp['id']) => APPS.find(a => a.id === id)!
 
-// Posición de cada tarjeta: arriba Choosd y Meald, Progrsd a la derecha en medio, abajo Togethrd y Simplfd, solapadas hacia el centro.
+// Posición de cada tarjeta: arriba Choosd y Meald, en medio Repasd a la izquierda y Progrsd a la derecha, abajo Togethrd y Simplfd, solapadas hacia el centro.
 // En móvil solo caben dos con buen tamaño: Choosd y Simplfd, en diagonal.
 const ITEMS = [
   { id: 'choosd', mock: MockChoosd, place: 'left-0 top-0 z-10 w-[80%] sm:w-[64%]', rotate: '-4deg', delay: '0ms' },
   { id: 'meald', mock: MockMeald, place: 'right-0 top-[5%] z-20 hidden w-[56%] sm:block', rotate: '3deg', delay: '90ms' },
+  { id: 'repasd', mock: MockRepasd, place: 'left-[2%] top-[30%] z-[25] hidden w-[50%] sm:block', rotate: '3deg', delay: '110ms' },
   { id: 'progrsd', mock: MockProgrsd, place: 'right-[4%] top-[40%] z-[35] hidden w-[54%] sm:block', rotate: '-2deg', delay: '135ms' },
   { id: 'togethrd', mock: MockTogethrdPlan, place: 'bottom-[6%] left-0 z-30 hidden w-[56%] sm:block', rotate: '2deg', delay: '180ms' },
   { id: 'simplfd', mock: MockSimplfd, place: 'bottom-0 right-0 z-40 w-[78%] sm:right-[1%] sm:w-[58%]', rotate: '-3deg', delay: '270ms' },
