@@ -14,9 +14,12 @@
 </template>
 
 <script setup lang="ts">
+import cajones from '~/assets/portada/cajones.webp'
 import gato from '~/assets/portada/gato-frente.webp'
+import lapiz from '~/assets/portada/lapiz.webp'
+import monedas from '~/assets/portada/monedas.webp'
+import taza from '~/assets/portada/taza.webp'
 import zapatilla from '~/assets/portada/zapatilla.webp'
-import plato from '~/assets/portada/plato.webp'
 
 // Martes a propósito y no el día de hoy: se prerenderiza abierto y no salta al hidratar.
 const dia = ref<Dia>('mar')
@@ -24,7 +27,7 @@ const { recorrido, escenario, semanaInerte, casaInerte, viajando, cargado, verCa
 
 useHead({
   htmlAttrs: { class: 'portada' },
-  link: [{ rel: 'preload', as: 'image', type: 'image/webp', href: plato, fetchpriority: 'high' }],
+  link: [{ rel: 'preload', as: 'image', type: 'image/webp', href: PLATO.src, imagesrcset: PLATO.srcset, imagesizes: PLATO.sizes, fetchpriority: 'high' }],
 })
 // Solo en el HTML prerenderizado: al navegar hasta aquí, lo hace useRecorrido al montar.
 if (import.meta.server) {
@@ -41,7 +44,7 @@ const FUENTES = ['700 20px Gabarito', '700 20px "Schibsted Grotesk"', '700 20px 
 watch(cargado, () => {
   document.documentElement.classList.add('cargado')
   for (const fuente of FUENTES) document.fonts?.load(fuente).catch(() => {})
-  for (const src of [zapatilla, gato]) new Image().src = src
+  for (const src of [zapatilla, gato, lapiz, cajones, taza, monedas]) new Image().src = src
 }, { once: true })
 </script>
 

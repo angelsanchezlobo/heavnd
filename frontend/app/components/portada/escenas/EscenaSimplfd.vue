@@ -9,9 +9,16 @@
     <p class="reparto"><span>{{ t('portada.dias.dom.entre') }}</span> <strong><small>{{ t('portada.dias.dom.antes') }}</small>{{ t('portada.dias.dom.total') }}<small>{{ t('portada.dias.dom.despues') }}</small></strong></p>
     <div class="partes" aria-hidden="true"><i /><i /><i /><i /></div>
   </div>
+  <div class="mesa">
+    <img class="taza" :src="taza" alt="" loading="lazy" width="748" height="620">
+    <img class="monedas" :src="monedas" alt="" loading="lazy" width="908" height="257">
+  </div>
 </template>
 
 <script setup lang="ts">
+import monedas from '~/assets/portada/monedas.webp'
+import taza from '~/assets/portada/taza.webp'
+
 const LINEAS = ['uno', 'dos', 'tres']
 const importes = computed(() => t('portada.dias.dom.importes').split(' '))
 </script>
@@ -31,8 +38,14 @@ small { font-size: calc(30 * var(--u)); }
 .partes i + i { border-left: 2px solid #14211f; }
 .partes i:nth-child(2) { background: #ffcfae; }
 .partes i:nth-child(3) { background: #fffdf7; }
+.mesa { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; max-width: calc(560 * var(--u)); margin: auto auto 0; padding-top: calc(24 * var(--u)); }
+.taza { width: 33%; height: auto; }
+.monedas { width: 53%; height: auto; }
 
 @media (max-width: 820px), (scripting: none) {
+  .mesa { position: absolute; right: calc(20 * var(--u)); top: calc(206 * var(--u)); width: calc(150 * var(--u)); margin: 0; padding: 0; }
+  .taza { display: none; }
+  .monedas { width: 100%; }
   .recibo { position: absolute; right: calc(20 * var(--u)); top: calc(58 * var(--u)); width: calc(150 * var(--u)); margin: 0; padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(28 * var(--u)); font-size: calc(16 * var(--u)); clip-path: polygon(0 0, 100% 0, 100% 95%, 92.9% 100%, 85.7% 95%, 78.6% 100%, 71.4% 95%, 64.3% 100%, 57.1% 95%, 50% 100%, 42.9% 95%, 35.7% 100%, 28.6% 95%, 21.4% 100%, 14.3% 95%, 7.1% 100%, 0 95%); }
   .detalle, .partes { display: none; }
   .reparto { display: block; margin: 0; padding: 0; border: 0; }
@@ -40,4 +53,6 @@ small { font-size: calc(30 * var(--u)); }
   strong { font-size: calc(50 * var(--u)); }
   small { font-size: calc(22 * var(--u)); }
 }
+/* No caben debajo del recibo. */
+@media (max-width: 820px) and (max-height: 815px) { .mesa { display: none; } }
 </style>

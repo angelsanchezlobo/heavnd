@@ -12,17 +12,17 @@
         <g class="estrellas" fill="#fffdf8"><circle v-for="[cx, cy, r] in ESTRELLAS" :key="cx" :cx="cx" :cy="cy" :r="r" /></g>
         <circle cx="840" cy="110" r="52" fill="var(--color-astro)" />
         <circle class="estrellas" cx="862" cy="96" r="46" fill="var(--color-cielo)" />
-        <CasaHabitacion v-for="sala in CASA_ANCHA.salas" :key="sala.app" :sala="sala" :margen="62" :cargado="cargado" />
+        <CasaHabitacion v-for="sala in CASA_ANCHA.salas" :key="sala.app" :sala="sala" :margen="62" :cargado="cargado" :detalle="detalle" />
         <rect x="-3000" y="900" width="8000" height="2000" fill="var(--color-suelo)" />
         <g fill="var(--color-muro)"><rect v-for="[x, y, w, h] in MUROS" :key="`${x} ${y}`" :x="x" :y="y" :width="w" :height="h" /></g>
         <!-- Tumbado en el tejado de Progrsd (y=380), con la cola por fuera de la esquina (x=548). -->
-        <image v-if="cargado" :href="tumbado" x="526.5" y="298" width="270" height="172.8" />
+        <image v-if="cargado" :href="TUMBADO[detalle]" x="526.5" y="298" width="270" height="172.8" />
       </svg>
       <svg class="casa-torre" viewBox="0 0 500 2116" preserveAspectRatio="xMidYMax slice" role="group" aria-labelledby="casa-titulo">
         <circle cx="424" cy="330" r="38" fill="var(--color-astro)" />
         <circle class="estrellas" cx="409" cy="320" r="33" fill="var(--color-cielo)" />
         <g class="estrellas" fill="#fffdf8"><circle cx="60" cy="30" r="2.5" /><circle cx="250" cy="46" r="2" /><circle cx="470" cy="190" r="2.5" /><circle cx="330" cy="380" r="2" /></g>
-        <CasaHabitacion v-for="sala in CASA_TORRE.salas" :key="sala.app" :sala="sala" :margen="64" :cargado="cargado" />
+        <CasaHabitacion v-for="sala in CASA_TORRE.salas" :key="sala.app" :sala="sala" :margen="64" :cargado="cargado" :detalle="detalle" />
         <image v-if="cargado" :href="gato" x="10" y="622" width="62" height="112" />
         <rect v-for="y in FORJADOS" :key="y" x="-20" :y="y" width="540" height="12" fill="var(--color-muro)" />
       </svg>
@@ -33,8 +33,15 @@
 <script setup lang="ts">
 import gato from '~/assets/portada/gato.webp'
 import tumbado from '~/assets/portada/gato-tumbado.webp'
+import tumbadoGrande from '~/assets/portada/gato-tumbado-grande.webp'
 
-defineProps<{ cargado: boolean }>()
+const props = defineProps<{ cargado: boolean }>()
+const TUMBADO: Imagen = { media: tumbado, grande: tumbadoGrande }
+// Se decide una vez, al pedir las imágenes: cambiarlas a mitad del viaje se notaría.
+const detalle = ref<keyof Imagen>('media')
+watch(() => props.cargado, () => {
+  if (window.innerWidth * window.devicePixelRatio > 1700) detalle.value = 'grande'
+}, { once: true })
 
 const ESTRELLAS = [
   [70, 150, 2], [210, 96, 3], [420, 60, 2], [560, 84, 2.5], [690, 46, 2], [800, 150, 3], [890, 240, 2],
@@ -52,7 +59,7 @@ function fotos(clase: string, { ancho, alto, salas }: Plano, animal: string, caj
   const foto = (src: string, x: number, y: number, w: number, h: number, extra = '') =>
     `<img src="${src}" alt="" style="left:${x / ancho * 100}%;top:${y / alto * 100}%;width:${w / ancho * 100}%;height:${h / alto * 100}%;${extra}">`
   return `<div class="fotos ${clase}">${salas.map(({ imagen, caja: [x, y, w, h], pared, baja = 0 }) =>
-    foto(imagen, x, y, w, h, baja ? `padding-top:${baja / ancho * 100}%;background:${pared}` : '')).join('')}${foto(animal, ...caja)}</div>`
+    foto(imagen.media, x, y, w, h, baja ? `padding-top:${baja / ancho * 100}%;background:${pared}` : '')).join('')}${foto(animal, ...caja)}</div>`
 }
 const SIN_JS = fotos('casa-ancha', CASA_ANCHA, tumbado, [526.5, 298, 270, 172.8]) + fotos('casa-torre', CASA_TORRE, gato, [10, 622, 62, 112])
 </script>
