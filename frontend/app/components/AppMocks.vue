@@ -16,6 +16,10 @@
     <div class="-rotate-1"><MockSimplfd /></div>
     <div class="rotate-1"><MockSimplfdSplit /></div>
   </template>
+  <template v-else-if="id === 'repasd'">
+    <div class="rotate-1"><MockRepasd /></div>
+    <div class="-rotate-1"><MockRepasdToday /></div>
+  </template>
   <template v-else>
     <div class="-rotate-1"><MockTogethrd /></div>
     <div class="rotate-1"><MockTogethrdPlan /></div>

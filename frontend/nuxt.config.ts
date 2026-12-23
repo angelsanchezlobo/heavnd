@@ -11,12 +11,13 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // Los componentes de la portada se llaman por su nombre, sin el de la carpeta delante.
+  components: [{ path: '~/components/portada', pathPrefix: false }, '~/components'],
   app: {
     head: {
-      // Título, descripción, Open Graph y canónica los pone cada página con usePageSeo.
+      // Título, descripción, Open Graph y canónica los pone cada página con usePageSeo; theme-color, app.vue.
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#f6f5f2' },
         { name: 'color-scheme', content: 'light dark' },
         { name: 'format-detection', content: 'telephone=no' },
       ],
@@ -36,6 +37,13 @@ export default defineNuxtConfig({
   // Cada página existe en español sin prefijo y en /en y /ca (mismo componente; el idioma lo fija el
   // middleware locale.global según la URL). Mantener los prefijos en sintonía con LOCALES de utils/i18n.ts.
   hooks: {
+    // Nuxt adelanta (prefetch) todas las imágenes de cada página. En la portada son diez y al llegar solo se ve una,
+    // que ya se precarga: las demás las pide useRecorrido.ts en reposo.
+    'build:manifest'(manifest) {
+      for (const file of Object.values(manifest)) {
+        if (file.resourceType === 'image') file.prefetch = false
+      }
+    },
     'pages:extend'(pages) {
       for (const page of [...pages]) {
         for (const code of PREFIXED_LOCALES) {

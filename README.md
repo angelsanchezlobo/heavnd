@@ -2,7 +2,7 @@
 
 Landing de la marca en [heavnd.com](https://heavnd.com): qué es Heavnd y acceso a cada app
 ([Choosd](https://choosd.heavnd.com), [Meald](https://meald.heavnd.com), [Togethrd](https://togethrd.heavnd.com),
-[Simplfd](https://simplfd.heavnd.com), [Progrsd](https://progrsd.heavnd.com)).
+[Simplfd](https://simplfd.heavnd.com), [Progrsd](https://progrsd.heavnd.com), [Repasd](https://repasd.heavnd.com)).
 
 Nuxt 4 + Tailwind 4, prerenderizada con `nuxt generate`. Sin backend: nginx sirve los estáticos.
 Tokens de diseño e i18n (es/en/ca) copiados de las apps.
@@ -15,13 +15,32 @@ npm install
 npm run dev
 ```
 
+## Portada
+
+Una semana en siete franjas de color, un día por app; al bajar, el día abierto se convierte en una habitación y la cámara
+se aleja hasta enseñar la casa entera. Tiene su cabecera, su pie y sus fuentes, distintos del resto de la web.
+
+- `components/portada/`: `PortadaRecorrido` (contenedor alto y pantalla fija), `PortadaSemana`, `DiaFranja`, `escenas/`
+  (solo el dibujo de cada día), `PortadaCasa`, `CasaHabitacion` y `PortadaPie`.
+- `composables/useRecorrido.ts`: progreso, cámara (el `viewBox` del SVG) y viaje automático de la flecha.
+- `utils/portada.ts`: qué app va cada día y las medidas de la casa, en horizontal y en torre (hasta 820 px).
+- `assets/css/portada.css`: tokens, fuentes y la unidad `--u`, un píxel de la maqueta.
+- Textos en `portada.*`. Las cifras del domingo tienen que cuadrar con las del sábado.
+
+Sin JavaScript salen los siete días abiertos y la casa debajo; con movimiento reducido o en pantallas muy bajas, la semana
+y la casa debajo, sin cámara. Las fuentes van recortadas a las letras de los textos: `scripts/fonts.mjs` las genera en
+`assets/fonts/` (fuera de git) al instalar y en el build. En desarrollo, tras cambiar un texto, `npm run fonts`.
+
 ## Añadir una app
 
 Una entrada en `frontend/app/utils/apps.ts` (nombre, URL, acento, glifo y colores del favicon y contenido de su
-página), su token de color en `assets/css/main.css` (con su `on-*` y su versión para oscuro si el acento es oscuro), sus textos en `locales/*.ts` (`apps.<id>`, `product.<id>`, `workshop.<id>` y
+página), su token de color en `assets/css/main.css` (con su `on-*` y su versión para oscuro si el acento es oscuro), sus textos en `locales/*.ts` (`apps.<id>`, `product.<id>` y
 los del mock), sus dos pantallas de ejemplo en `AppMocks.vue`, la página `pages/<id>.vue` y la ruta en
 `SITE_PAGES` de `shared/routes.ts` (de ahí salen el prerender y el sitemap), su categoría en `CATEGORIES` de
-`composables/usePageSeo.ts` y su imagen Open Graph con `scripts/og-images.mjs`.
+`composables/usePageSeo.ts` y su imagen Open Graph con `scripts/og-images.mjs`. En la portada no entra sola: cada app
+es un día y una habitación (`utils/portada.ts`).
+
+El formulario de contacto valida los temas en la API de Meald: hasta que `REPASD` no esté allí, no puede salir en `TOPICS`.
 
 Precio: con `page.pro: false` la página dice "Gratis. Todo." (`product.pricing`). Con `true` enseña Gratis y Pro:
 lo común en `product.freemium` y las filas de cada app en `product.<id>.freemium.free/pro`, en el orden de
@@ -50,7 +69,7 @@ Las apps (`*.heavnd.com`) son SPAs privadas y van con `noindex`: lo que se posic
 
 ## Contacto y security.txt
 
-Buzones visibles en el pie de todas las páginas: `contact@heavnd.com` (general), `privacy@heavnd.com` (datos
+Buzones visibles en la página de contacto y en el pie de todas menos la portada: `contact@heavnd.com` (general), `privacy@heavnd.com` (datos
 personales y derechos RGPD) y `security@heavnd.com` (avisos de seguridad). Cada página de app tiene además la
 pregunta «¿Cómo contacto con vosotros?» (con `contact@` y el alias de la app) y la de datos remite a `privacy@`.
 

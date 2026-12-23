@@ -1,13 +1,15 @@
 <template>
   <div ref="root" class="relative" @keydown.esc="close(true)" @focusout="onFocusOut">
     <button
-      ref="trigger" type="button" class="btn-ghost gap-1.5 px-2.5 py-1.5 font-medium"
+      ref="trigger" type="button" :class="buttonClass"
       :aria-label="t('language')" aria-haspopup="true" :aria-expanded="open" aria-controls="language-menu"
       @click="toggle" @keydown.down.prevent="openAndFocus(0)" @keydown.up.prevent="openAndFocus(LOCALES.length - 1)"
     >
-      <FontAwesomeIcon :icon="faGlobe" class="text-muted" />
-      <span class="uppercase">{{ locale }}</span>
-      <FontAwesomeIcon :icon="faChevronDown" class="text-[10px] text-muted transition-transform" :class="open ? 'rotate-180' : ''" />
+      <slot>
+        <FontAwesomeIcon :icon="faGlobe" class="text-muted" />
+        <span class="uppercase">{{ locale }}</span>
+        <FontAwesomeIcon :icon="faChevronDown" class="text-[10px] text-muted transition-transform" :class="open ? 'rotate-180' : ''" />
+      </slot>
     </button>
 
     <Transition
@@ -23,7 +25,7 @@
         <li v-for="code in LOCALES" :key="code">
           <NuxtLink
             ref="items" :to="target(code)" :hreflang="code" :lang="code"
-            class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none transition hover:bg-ink/5 focus-visible:bg-ink/5"
+            class="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none transition hover:bg-ink/5 focus-visible:bg-ink/5"
             :class="code === locale ? 'font-semibold' : 'text-muted hover:text-ink'"
             :aria-current="code === locale ? 'true' : undefined"
             @click="close(false)"
@@ -43,7 +45,9 @@ import { findPage, pagePath } from '#shared/routes'
 import { faCheck, faChevronDown, faGlobe } from '@fortawesome/free-solid-svg-icons'
 
 // Selector de idioma propio en vez del <select> nativo: mismo estilo que el resto de la cabecera y
-// enlaces reales a la misma página en cada idioma.
+// enlaces reales a la misma página en cada idioma. La portada le pasa su propio botón (clase y contenido).
+withDefaults(defineProps<{ buttonClass?: string }>(), { buttonClass: 'btn-ghost gap-1.5 px-2.5 py-1.5 font-medium' })
+
 const route = useRoute()
 const open = ref(false)
 const root = ref<HTMLElement>()
