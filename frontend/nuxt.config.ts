@@ -11,8 +11,8 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  // Los componentes de la portada se llaman por su nombre, sin el de la carpeta delante.
-  components: [{ path: '~/components/portada', pathPrefix: false }, '~/components'],
+  // Los componentes de la portada y de las habitaciones se llaman por su nombre, sin el de la carpeta delante.
+  components: [{ path: '~/components/portada', pathPrefix: false }, { path: '~/components/sala', pathPrefix: false }, '~/components'],
   app: {
     head: {
       // Título, descripción, Open Graph y canónica los pone cada página con usePageSeo; theme-color, app.vue.

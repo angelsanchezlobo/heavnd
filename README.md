@@ -31,11 +31,25 @@ Sin JavaScript salen los siete días abiertos y la casa debajo; con movimiento r
 y la casa debajo, sin cámara. Las fuentes van recortadas a las letras de los textos: `scripts/fonts.mjs` las genera en
 `assets/fonts/` (fuera de git) al instalar y en el build. En desarrollo, tras cambiar un texto, `npm run fonts`.
 
+## Páginas de las apps
+
+Cada una es la habitación de su app: su ilustración a pantalla completa con la pregunta de su día, lo que resuelve con sus
+propias pantallas, el resto de funciones, las preguntas y el paso a la siguiente habitación.
+
+- `components/sala/SalaPage.vue`: lo común. Al bajar, la cámara entra en el dibujo (solo CSS, `animation-timeline`; sin
+  soporte o con movimiento reducido, la habitación se queda quieta).
+- `components/sala/Sala<App>.vue`: las cuatro cosas de esa app, con sus pantallas. Las
+  pantallas copian las de la app, también sus palabras (`sala.<id>` en los locales): si cambian allí, cambian aquí.
+- `utils/salas.ts`: la imagen de cada una, el punto al que entra la cámara y cuál va después. `assets/css/sala.css`: sus colores y letras.
+
+Las habitaciones de la casa enlazan a estas páginas; «Abrir X», en la semana, a la app.
+
 ## Añadir una app
 
 Una entrada en `frontend/app/utils/apps.ts` (nombre, URL, acento, glifo y colores del favicon y contenido de su
 página), su token de color en `assets/css/main.css` (con su `on-*` y su versión para oscuro si el acento es oscuro), sus textos en `locales/*.ts` (`apps.<id>`, `product.<id>` y
-los del mock), sus dos pantallas de ejemplo en `AppMocks.vue`, la página `pages/<id>.vue` y la ruta en
+`sala.<id>`), su habitación (`utils/salas.ts`, `.sala-<id>` en `assets/css/sala.css`, su letra en `scripts/fonts.mjs` y
+`components/sala/Sala<App>.vue`), la página `pages/<id>.vue` y la ruta en
 `SITE_PAGES` de `shared/routes.ts` (de ahí salen el prerender y el sitemap), su categoría en `CATEGORIES` de
 `composables/usePageSeo.ts` y su imagen Open Graph con `scripts/og-images.mjs`. En la portada no entra sola: cada app
 es un día y una habitación (`utils/portada.ts`).

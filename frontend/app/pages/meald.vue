@@ -1,5 +1,5 @@
 <template>
-  <ProductPage :app="app" />
+  <SalaPage :app="app"><SalaMeald /></SalaPage>
 </template>
 
 <script setup lang="ts">
