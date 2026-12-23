@@ -1,5 +1,5 @@
 <template>
-  <img :src="gato" width="604" height="845" :alt="t('portada.dias.vie.alt')" loading="lazy">
+  <img :src="gato" width="570" height="862" :alt="t('portada.dias.vie.alt')" loading="lazy">
 </template>
 
 <script setup lang="ts">
