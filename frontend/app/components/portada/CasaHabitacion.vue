@@ -12,8 +12,8 @@
         <text :x="margen" y="50" font-size="18" font-weight="500">{{ pregunta }}</text>
       </g>
       <g v-else fill="var(--color-casa-t)" text-anchor="middle">
-        <text :x="w / 2" :y="h * .375" font-size="26" font-weight="800">{{ app.name }}</text>
-        <text :x="w / 2" :y="h * .375 + 22" font-size="18" font-weight="500">{{ pregunta }}</text>
+        <text :x="w / 2" :y="h * .34" font-size="26" font-weight="800">{{ app.name }}</text>
+        <text :x="w / 2" :y="h * .34 + 22" font-size="18" font-weight="500">{{ pregunta }}</text>
       </g>
       <!-- El foco, dibujado: el contorno de CSS no se ve igual en todos los navegadores dentro de un SVG. -->
       <rect class="foco" x="4" y="4" :width="w - 8" :height="h - 8" fill="none" :stroke="sala.pared ? '#141019' : 'var(--color-casa-t)'" stroke-width="4" />

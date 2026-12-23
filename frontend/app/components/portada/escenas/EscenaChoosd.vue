@@ -1,7 +1,7 @@
 <template>
   <div class="tarjeta">
     <span class="puesto" aria-hidden="true">1</span>
-    <img :src="zapatilla" width="854" height="469" :alt="t('portada.dias.jue.alt')" loading="lazy">
+    <img :src="zapatilla" width="1000" height="449" :alt="t('portada.dias.jue.alt')" loading="lazy">
   </div>
 </template>
 
