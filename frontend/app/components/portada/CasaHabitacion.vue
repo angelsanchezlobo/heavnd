@@ -1,5 +1,6 @@
 <template>
-  <a :href="withRef(app.url, 'home')" :aria-label="`${app.name}, ${pregunta}`">
+  <!-- A la página de la app, no a la app: eso lo hace «Abrir X» en la semana. -->
+  <a :href="destino" :aria-label="`${app.name}, ${pregunta}`" @click="entra">
     <!-- svg anidado: recorta la imagen a la sala. -->
     <svg class="sala" :x="x" :y="y" :width="w" :height="h">
       <template v-if="cargado">
@@ -28,6 +29,14 @@ const [x, y, w, h] = props.sala.caja
 const baja = props.sala.baja ?? 0
 const app = APPS.find(a => a.id === props.sala.app)!
 const pregunta = computed(() => t(`portada.casa.${app.id}`))
+const destino = computed(() => localePath(`/${app.id}`))
+
+/** Un <a> de SVG y no un NuxtLink: con una tecla de por medio, que el navegador abra la pestaña. */
+function entra(event: MouseEvent) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  navigateTo(destino.value)
+}
 </script>
 
 <style scoped>

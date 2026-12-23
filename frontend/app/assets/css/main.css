@@ -2,6 +2,7 @@
 @import "@fontsource-variable/fraunces/opsz.css";
 @import "@fontsource-variable/fraunces/opsz-italic.css";
 @import "./portada.css";
+@import "./sala.css";
 
 /* Modo oscuro por clase en <html>, para poder forzarlo desde el selector además de seguir al sistema. */
 @custom-variant dark (&:where(.dark, .dark *));

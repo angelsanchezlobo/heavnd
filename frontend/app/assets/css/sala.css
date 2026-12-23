@@ -1,0 +1,227 @@
+/*
+ * Las páginas de cada app: su habitación. Comparten la forma (components/sala/SalaPage.vue) y cada una pone sus
+ * colores y sus letras en .sala-<app>. La pared es la de la ilustración y no cambia con el tema: como en la casa de la
+ * portada, las habitaciones siguen encendidas en oscuro.
+ */
+.sala-repasd {
+  --pared-t: #1b2233;
+  --llegada: var(--papel);
+  --llegada-t: var(--tinta);
+  --titular: "Schibsted Sala", ui-sans-serif, system-ui, sans-serif;
+  --texto: "Atkinson Sala", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Atkinson Mono Sala", ui-monospace, monospace;
+  /* Los de la app (repasd-app, assets/css/main.css): la interfaz que se enseña es la suya. */
+  --papel: #f5f4ef;
+  --hoja: #ffffff;
+  --tinta: #1b2233;
+  --suave: #5f6675;
+  --filo: #e2e0d8;
+  --filo2: #858a9e;
+  --canto: #1b2233;
+  --accion: #fbeba0;
+  --marca: #ffd9bf;
+  --marca-t: #7a3412;
+  --bien: #1f7a4a;
+  --mal: #c0392b;
+  /* Bandas de la página. */
+  --banda: #ffd9bf;
+  --banda-t: #3b1c0c;
+  --fuerte: #fbeba0;
+  --fuerte-t: #1b2233;
+}
+.dark .sala-repasd {
+  --papel: #12151c;
+  --hoja: #1b1f28;
+  --tinta: #e7e9ef;
+  --suave: #9aa1ae;
+  --filo: #2a303c;
+  --filo2: #747c8f;
+  --canto: #566075;
+  --marca: #ffbd94;
+  --marca-t: #1b2233;
+  --bien: #5dcf8f;
+  --mal: #ff8a78;
+  --banda: #4a2a17;
+  --banda-t: #fbd3b6;
+  --fuerte: #3a3210;
+  --fuerte-t: #fbeba0;
+}
+/* La sesión de estudio, siempre con el modo oscuro de la app. */
+.sala-repasd .de-noche {
+  --papel: #12151c;
+  --hoja: #1b1f28;
+  --tinta: #e7e9ef;
+  --suave: #9aa1ae;
+  --canto: #566075;
+}
+.dark .sala-repasd .de-noche { --papel: #0b0d12; }
+
+.sala-meald {
+  --pared-t: #14201a;
+  --titular: "Gabarito Sala", ui-sans-serif, system-ui, sans-serif;
+  --texto: "Figtree Sala", ui-sans-serif, system-ui, sans-serif;
+  --junta: -.045em;
+  /* La cámara entra en la olla: a oscuras, como el modo oscuro de la app. */
+  --llegada: #14201a;
+  --llegada-t: #f4f7f1;
+  --papel: #f4f7f1;
+  --hoja: #ffffff;
+  --tinta: #14201a;
+  --suave: #55655a;
+  --filo: #dde6dc;
+  --filo2: #b3c0b3;
+  --hierba: #2f5219;
+  --accion: #bfe3a6;
+  --banda: #f3e2a6;
+  --banda-t: #14201a;
+  --fuerte: #bfe3a6;
+  --fuerte-t: #14201a;
+}
+.sala-meald .de-noche, .dark .sala-meald { --papel: #14201a; --hoja: #1f2e26; --tinta: #f4f7f1; --suave: #a9b8ac; --filo: #2a3b31; --filo2: #3b4e42; --hierba: #bfe3a6; }
+.dark .sala-meald { --llegada: #0f1813; --banda: #434736; --banda-t: #f3e2a6; --fuerte: #2b4423; --fuerte-t: #dff0d2; }
+
+.sala-progrsd {
+  --pared-t: #241b14;
+  --titular: "Bricolage Progrsd", ui-sans-serif, system-ui, sans-serif;
+  --texto: "Instrument Progrsd", ui-sans-serif, system-ui, sans-serif;
+  --peso: 700;
+  /* Entra en el disco de la barra. */
+  --llegada: #241b14;
+  --llegada-t: #f8f2ea;
+  --papel: #f8f2ea;
+  --hoja: #fffcf8;
+  --hoja2: #f1e8de;
+  --hoja3: #e6dacd;
+  --tinta: #241b14;
+  --suave: #6b5d52;
+  --filo: #e9dfd4;
+  --filo2: #94857a;
+  --fuerza: #97471b;
+  --accion: #ffbb91;
+  --accion2: #ffe5d4;
+  --hecho: #e3b598;
+  --hecho-t: #3b1d0c;
+  --banda: #ffe5d4;
+  --banda-t: #3b1d0c;
+  --fuerte: #ffbb91;
+  --fuerte-t: #241b14;
+}
+.sala-progrsd .de-noche, .dark .sala-progrsd { --papel: #17140f; --hoja: #2f2821; --hoja2: #3d342c; --hoja3: #4d4238; --tinta: #f5ede6; --suave: #b9ab9f; --filo: #3d342c; --filo2: #8c7f73; --fuerza: #ffbb91; --accion2: #38231a; --hecho: #7a4e38; --hecho-t: #ffe6d8; }
+.dark .sala-progrsd { --banda: #38231a; --banda-t: #ffe6d8; --fuerte: #4c2812; --fuerte-t: #ffcba8; }
+
+.sala-choosd {
+  --pared-t: #1b1a2e;
+  --titular: "Bricolage Choosd", ui-sans-serif, system-ui, sans-serif;
+  --texto: "Bricolage Choosd", ui-sans-serif, system-ui, sans-serif;
+  /* Entra en el cajón del número 1. */
+  --llegada: #2233a0;
+  --llegada-t: #f1f1f4;
+  --papel: #f1f1f4;
+  --hoja: #ffffff;
+  --tinta: #1b1a2e;
+  --suave: #64637a;
+  --filo: #e4e4ec;
+  --filo2: #d6d6e0;
+  --canto: #1b1a2e;
+  --sombra: #1b1a2e;
+  --accion: #93a9fc;
+  --pozo: #e6e5ea;
+  --banda: #f0dccf;
+  --banda-t: #1b1a2e;
+  --fuerte: #93a9fc;
+  --fuerte-t: #1b1a2e;
+}
+.dark .sala-choosd { --llegada: #18226e; --papel: #13131c; --hoja: #1c1c28; --tinta: #ecebf5; --suave: #9c9bb3; --filo: #2a2a3a; --filo2: #33334a; --canto: #555577; --sombra: #3d3d5c; --pozo: #2e2c40; --banda: #3a2c25; --banda-t: #f0dccf; --fuerte: #202c63; --fuerte-t: #ccd6ff; }
+
+.sala-togethrd {
+  --pared-t: #1f1a1c;
+  --titular: "Unbounded Sala", ui-sans-serif, system-ui, sans-serif;
+  --texto: "Instrument Togethrd", ui-sans-serif, system-ui, sans-serif;
+  --mono: "DM Mono Sala", ui-monospace, monospace;
+  --k: .6;
+  --k-movil: .56;
+  --k-texto: .74;
+  --peso: 600;
+  --alto: 1.06;
+  --junta: -.045em;
+  /* Entra en el muro de la azotea. */
+  --llegada: #fbbdd0;
+  --llegada-t: #3d1020;
+  --papel: #fbf6f4;
+  --hoja: #ffffff;
+  --tinta: #1f1a1c;
+  --suave: #6f676b;
+  --filo: #ece4e2;
+  --filo2: #9f8f95;
+  --accion: #9b3a51;
+  --accion-t: #ffffff;
+  --rosa: #f6dfe5;
+  --rosa-t: #6e2638;
+  --banda: #c8c6f3;
+  --banda-t: #1f1a1c;
+  --fuerte: #fbbdd0;
+  --fuerte-t: #3d1020;
+}
+.dark .sala-togethrd { --llegada: #4b1a2c; --llegada-t: #fdcddb; --papel: #151113; --hoja: #211b1e; --tinta: #f3ecee; --suave: #a99da2; --filo: #352c30; --filo2: #7a6d73; --accion: #fbbdd0; --accion-t: #1a1214; --rosa: #4a2430; --rosa-t: #f6dfe5; --banda: #2f2c52; --banda-t: #dcdaf8; --fuerte: #4b1a2c; --fuerte-t: #fdcddb; }
+
+.sala-simplfd {
+  --pared-t: #14211f;
+  --titular: "Archivo Sala", "Arial Narrow", ui-sans-serif, sans-serif;
+  --texto: "Geist Sala", ui-sans-serif, system-ui, sans-serif;
+  --k: 1.16;
+  --k-texto: 1.12;
+  --estira: 72%;
+  --junta: -.025em;
+  --junta-texto: -.01em;
+  /* Entra en el papel de la mesa. */
+  --llegada: #fffdf8;
+  --llegada-t: #14211f;
+  --papel: #f6f2ea;
+  --hoja: #fffdf8;
+  --pozo: #ebe6dc;
+  --tinta: #14211f;
+  --suave: #66706c;
+  --filo: #e6e0d4;
+  --filo2: #14211f;
+  --lado: #85cece;
+  --lado-t: #14211f;
+  --lado-suave: #2b4846;
+  --accion: #14211f;
+  --accion-t: #f6f2ea;
+  --pieza-a: #85cece;
+  --pieza-b: #ffcfae;
+  --pieza-c: #fffdf8;
+  --hondo: #17797a;
+  --banda: #ffcfae;
+  --banda-t: #14211f;
+  --fuerte: #85cece;
+  --fuerte-t: #14211f;
+}
+.dark .sala-simplfd { --llegada: #18201e; --llegada-t: #ece9e1; --papel: #0f1514; --hoja: #18201e; --pozo: #293331; --tinta: #ece9e1; --suave: #96a19d; --filo: #27322f; --filo2: #8b9995; --lado: #1d4746; --lado-t: #f1f5f1; --lado-suave: #b9d3d0; --accion: #85cece; --accion-t: #072422; --pieza-b: #f0bd98; --pieza-c: #f1ece1; --hondo: #85cece; --banda: #4a2c1c; --banda-t: #ffd9bd; --fuerte: #1d4746; --fuerte-t: #d6efee; }
+
+/* Recortadas a las letras de su página por scripts/fonts.mjs. */
+@font-face { font-family: "Schibsted Sala"; font-weight: 400 900; font-display: swap; src: url("../fonts/schibsted-sala.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Sala"; font-weight: 200 800; font-display: swap; src: url("../fonts/atkinson-sala.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Mono Sala"; font-weight: 200 800; font-display: swap; src: url("../fonts/atkinson-mono-sala.woff2") format("woff2"); }
+
+@font-face { font-family: "Gabarito Sala"; font-weight: 400 900; font-display: swap; src: url("../fonts/gabarito-sala.woff2") format("woff2"); }
+@font-face { font-family: "Figtree Sala"; font-weight: 300 900; font-display: swap; src: url("../fonts/figtree-sala.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Progrsd"; font-weight: 200 800; font-display: swap; src: url("../fonts/bricolage-progrsd.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Progrsd"; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-progrsd.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Choosd"; font-weight: 200 800; font-display: swap; src: url("../fonts/bricolage-choosd.woff2") format("woff2"); }
+@font-face { font-family: "Unbounded Sala"; font-weight: 200 900; font-display: swap; src: url("../fonts/unbounded-sala.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Togethrd"; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-togethrd.woff2") format("woff2"); }
+@font-face { font-family: "DM Mono Sala"; font-weight: 400 500; font-display: swap; src: url("../fonts/dm-mono-sala.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Sala"; font-weight: 100 900; font-stretch: 70% 75%; font-display: swap; src: url("../fonts/archivo-sala.woff2") format("woff2"); }
+@font-face { font-family: "Geist Sala"; font-weight: 100 900; font-display: swap; src: url("../fonts/geist-sala.woff2") format("woff2"); }
+
+/* Lo pulsable de las páginas. */
+.sala .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; border-radius: 10px; background: var(--boton, var(--tinta)); color: var(--boton-t, var(--papel)); font-size: 19px; font-weight: 700; transition: transform .1s; }
+.sala .boton:active { transform: translateY(2px); }
+.sala .enlace { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+@media (hover: hover) and (pointer: fine) {
+  .sala .boton:hover { transform: translateY(-2px); }
+  .sala .enlace:hover { text-decoration-thickness: 3px; }
+}
+/* Al llegar desde otra página, arriba de golpe: con scroll suave se vería la entrada al revés. */
+html:has(.sala) { scroll-behavior: auto; }
