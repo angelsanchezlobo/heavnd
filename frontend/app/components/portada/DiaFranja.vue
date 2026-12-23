@@ -92,7 +92,7 @@ const nombre = computed(() => `${t(`portada.dias.${props.dia}.largo`)}, ${datos.
   .dia-mie .pie { display: contents; }
   .dia-mie .texto { order: -1; margin-top: calc(26 * var(--u)); font-size: max(14px, calc(22 * var(--u))); }
   .dia-mie .titulo { order: -2; }
-  .dia-mie .abrir { position: relative; align-self: flex-end; margin-top: auto; color: #fff; }
+  .dia-mie .abrir { position: relative; align-self: flex-end; width: calc(var(--esc) * .2217); margin: auto calc(-40 * var(--u)) 0 0; padding-left: min(18 * var(--u), var(--esc) * .2217 - 58px); color: #fff; line-height: 1.2; white-space: normal; }
 }
 
 @media (max-width: 820px), (scripting: none) {
