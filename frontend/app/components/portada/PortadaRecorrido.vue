@@ -16,7 +16,6 @@
 <script setup lang="ts">
 import gato from '~/assets/portada/gato-frente.webp'
 import zapatilla from '~/assets/portada/zapatilla.webp'
-import plato from '~/assets/portada/plato.webp'
 
 // Martes a propósito y no el día de hoy: se prerenderiza abierto y no salta al hidratar.
 const dia = ref<Dia>('mar')
@@ -24,7 +23,7 @@ const { recorrido, escenario, semanaInerte, casaInerte, viajando, cargado, verCa
 
 useHead({
   htmlAttrs: { class: 'portada' },
-  link: [{ rel: 'preload', as: 'image', type: 'image/webp', href: plato, fetchpriority: 'high' }],
+  link: [{ rel: 'preload', as: 'image', type: 'image/webp', href: PLATO.src, imagesrcset: PLATO.srcset, imagesizes: PLATO.sizes, fetchpriority: 'high' }],
 })
 // Solo en el HTML prerenderizado: al navegar hasta aquí, lo hace useRecorrido al montar.
 if (import.meta.server) {

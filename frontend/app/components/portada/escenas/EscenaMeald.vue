@@ -1,10 +1,6 @@
 <template>
-  <img :src="plato" width="1000" height="1000" :alt="t('portada.dias.mar.alt')" class="plato" fetchpriority="high">
+  <img :src="PLATO.src" :srcset="PLATO.srcset" :sizes="PLATO.sizes" width="1000" height="1000" :alt="t('portada.dias.mar.alt')" class="plato" fetchpriority="high">
 </template>
-
-<script setup lang="ts">
-import plato from '~/assets/portada/plato.webp'
-</script>
 
 <style scoped>
 .plato { position: absolute; left: calc(6 * var(--u)); top: calc(184 * var(--u)); width: calc(560 * var(--u)); max-width: none; height: auto; }

@@ -4,7 +4,7 @@
     <svg class="sala" :x="x" :y="y" :width="w" :height="h">
       <template v-if="cargado">
         <rect v-if="sala.pared" :width="w" :height="h" :fill="sala.pared" />
-        <image :href="sala.imagen" :y="baja" :width="w" :height="h - baja" preserveAspectRatio="xMidYMax slice" />
+        <image :href="sala.imagen[detalle]" :y="baja" :width="w" :height="h - baja" preserveAspectRatio="xMidYMax slice" />
       </template>
       <g v-if="sala.pared" fill="#141019">
         <path :transform="`translate(${margen - 48.82} 7.18) scale(1.3636)`" :d="app.glyph" />
@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ sala: Sala, margen: number, cargado: boolean }>()
+const props = defineProps<{ sala: Sala, margen: number, cargado: boolean, detalle: keyof Imagen }>()
 
 const [x, y, w, h] = props.sala.caja
 const baja = props.sala.baja ?? 0
