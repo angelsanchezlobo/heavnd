@@ -15,14 +15,15 @@
         <CasaHabitacion v-for="sala in CASA_ANCHA.salas" :key="sala.app" :sala="sala" :margen="62" :cargado="cargado" />
         <rect x="-3000" y="900" width="8000" height="2000" fill="var(--color-suelo)" />
         <g fill="var(--color-muro)"><rect v-for="[x, y, w, h] in MUROS" :key="`${x} ${y}`" :x="x" :y="y" :width="w" :height="h" /></g>
-        <image v-if="cargado" :href="gato" x="428" y="516" width="96" height="114" />
+        <!-- Volteado: la espalda contra la pared de la casa. -->
+        <image v-if="cargado" :href="gato" x="-548" y="490" width="77" height="140" transform="scale(-1 1)" />
       </svg>
       <svg class="casa-torre" viewBox="0 0 500 2116" preserveAspectRatio="xMidYMax slice" role="group" aria-labelledby="casa-titulo">
         <circle cx="424" cy="330" r="38" fill="var(--color-astro)" />
         <circle class="estrellas" cx="409" cy="320" r="33" fill="var(--color-cielo)" />
         <g class="estrellas" fill="#fffdf8"><circle cx="60" cy="30" r="2.5" /><circle cx="250" cy="46" r="2" /><circle cx="470" cy="190" r="2.5" /><circle cx="330" cy="380" r="2" /></g>
         <CasaHabitacion v-for="sala in CASA_TORRE.salas" :key="sala.app" :sala="sala" :margen="64" :cargado="cargado" />
-        <image v-if="cargado" :href="gato" x="288" y="634" width="80" height="96" />
+        <image v-if="cargado" :href="gato" x="10" y="622" width="62" height="112" />
         <rect v-for="y in FORJADOS" :key="y" x="-20" :y="y" width="540" height="12" fill="var(--color-muro)" />
       </svg>
     </div>
@@ -46,11 +47,12 @@ const MUROS: Caja[] = [
 const FORJADOS = [734, 982, 1242, 1536, 1810, 2104]
 
 function fotos(clase: string, { ancho, alto, salas }: Plano, [gx, gy, gw, gh]: Caja) {
-  const foto = (src: string, x: number, y: number, w: number, h: number) =>
-    `<img src="${src}" alt="" style="left:${x / ancho * 100}%;top:${y / alto * 100}%;width:${w / ancho * 100}%;height:${h / alto * 100}%">`
-  return `<div class="fotos ${clase}">${salas.map(({ imagen, caja: [x, y, w, h], baja = 0 }) => foto(imagen, x, y + baja, w, h - baja)).join('')}${foto(gato, gx, gy, gw, gh)}</div>`
+  const foto = (src: string, x: number, y: number, w: number, h: number, extra = '') =>
+    `<img src="${src}" alt="" style="left:${x / ancho * 100}%;top:${y / alto * 100}%;width:${w / ancho * 100}%;height:${h / alto * 100}%;${extra}">`
+  return `<div class="fotos ${clase}">${salas.map(({ imagen, caja: [x, y, w, h], pared, baja = 0 }) =>
+    foto(imagen, x, y, w, h, baja ? `padding-top:${baja / ancho * 100}%;background:${pared}` : '')).join('')}${foto(gato, gx, gy, gw, gh)}</div>`
 }
-const SIN_JS = fotos('casa-ancha', CASA_ANCHA, [428, 516, 96, 114]) + fotos('casa-torre', CASA_TORRE, [288, 634, 80, 96])
+const SIN_JS = fotos('casa-ancha', CASA_ANCHA, [471, 490, 77, 140]) + fotos('casa-torre', CASA_TORRE, [10, 622, 62, 112])
 </script>
 
 <style scoped>
@@ -62,6 +64,7 @@ const SIN_JS = fotos('casa-ancha', CASA_ANCHA, [428, 516, 96, 114]) + fotos('cas
 .dark .estrellas { opacity: 1; }
 .edificio :deep(.fotos) { position: absolute; inset: 0; }
 .edificio :deep(.fotos.casa-torre) { display: none; }
+.edificio :deep(.fotos.casa-ancha img:last-child) { transform: scaleX(-1); }
 .edificio :deep(.fotos img) { position: absolute; max-width: none; object-fit: cover; object-position: 50% 100%; }
 
 .titular { position: absolute; z-index: 1; left: 3.3vw; top: 5.4vw; width: 52vw; pointer-events: none; }
