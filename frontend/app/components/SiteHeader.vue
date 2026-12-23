@@ -6,7 +6,7 @@
         <span class="display text-xl">Heavnd</span>
       </NuxtLink>
       <div class="flex items-center gap-1 text-sm">
-        <nav class="mr-2 hidden items-center gap-1 md:flex">
+        <nav class="mr-2 hidden items-center gap-1 lg:flex">
           <NuxtLink
             v-for="app in APPS" :key="app.id" :to="localePath(`/${app.id}`)"
             class="btn-ghost flex items-center gap-2 px-3 py-1.5 text-muted hover:text-ink" active-class="!text-ink"
@@ -14,7 +14,6 @@
             <span class="size-2 rounded-full" :class="app.accent.bg" aria-hidden="true" />
             {{ app.name }}
           </NuxtLink>
-          <NuxtLink :to="`${localePath('/')}#manifesto`" class="btn-ghost px-3 py-1.5 text-muted hover:text-ink">{{ t('nav.manifesto') }}</NuxtLink>
         </nav>
         <LanguageMenu />
         <button class="btn-ghost px-2.5" :aria-label="t('theme.change', { theme: themeLabel })" :title="themeLabel" @click="cycleTheme">

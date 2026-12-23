@@ -14,12 +14,6 @@ function readStored(): ThemePreference {
   }
 }
 
-function apply(preference: ThemePreference) {
-  const dark = preference === 'DARK' || (preference === 'SYSTEM' && window.matchMedia(DARK_QUERY).matches)
-  document.documentElement.classList.toggle('dark', dark)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#101012' : '#f6f5f2')
-}
-
 /**
  * Preferencia de tema. Sin cuentas en la landing, solo se guarda en localStorage.
  * Empieza en SYSTEM para que el HTML prerenderizado y la hidratación coincidan; restore() lee la
@@ -27,9 +21,17 @@ function apply(preference: ThemePreference) {
  */
 export function useTheme() {
   const preference = useState<ThemePreference>('theme:preference', () => 'SYSTEM')
+  /** Lo que se ve. app.vue saca de aquí el color de la barra del navegador. */
+  const dark = useState('theme:dark', () => false)
+
+  function apply(value: ThemePreference) {
+    dark.value = value === 'DARK' || (value === 'SYSTEM' && window.matchMedia(DARK_QUERY).matches)
+    document.documentElement.classList.toggle('dark', dark.value)
+  }
 
   function restore() {
     preference.value = readStored()
+    apply(preference.value)
     window.matchMedia(DARK_QUERY).addEventListener('change', () => {
       if (preference.value === 'SYSTEM') apply('SYSTEM')
     })
@@ -45,5 +47,10 @@ export function useTheme() {
     apply(value)
   }
 
-  return { preference, restore, setPreference }
+  /** Alterna claro y oscuro partiendo de lo que se ve, también si viene del sistema. */
+  function toggle() {
+    setPreference(dark.value ? 'LIGHT' : 'DARK')
+  }
+
+  return { preference, dark, restore, setPreference, toggle }
 }

@@ -1,10 +1,10 @@
 /**
  * Las apps que presenta la landing. El glifo es el mismo path del favicon de cada app, para que el
  * icono sea idéntico al que el usuario ve luego en la pestaña o en su pantalla de inicio.
- * Los textos viven en locales: apps.<id> (historia), workshop.<id> (hoja de ruta).
+ * Los textos viven en locales: apps.<id> (frase, problema y cita) y product.<id> (su página).
  */
 export interface HeavndApp {
-  id: 'choosd' | 'meald' | 'togethrd' | 'simplfd' | 'progrsd'
+  id: 'choosd' | 'meald' | 'togethrd' | 'simplfd' | 'progrsd' | 'repasd'
   name: string
   url: string
   /** Clases del color de acento (token de main.css), ya resueltas para que Tailwind las detecte. */
@@ -17,10 +17,7 @@ export interface HeavndApp {
   sameAs?: string[]
   /** Fondo y color del glifo del icono, fijos: los del favicon de la app. */
   icon: { bg: string, fill: string }
-  steps: string[]
-  facts: string[]
-  roadmap: { next: string[], exploring: string[] }
-  /** Página propia (/choosd, /meald, /togethrd, /simplfd, /progrsd): textos en product.<id>. */
+  /** Página propia (/choosd, /meald, /togethrd, /simplfd, /progrsd, /repasd): textos en product.<id>. */
   page: {
     signupUrl: string
     loginUrl: string
@@ -47,9 +44,6 @@ export const APPS: HeavndApp[] = [
     accent: { bg: 'bg-choosd-strong', text: 'text-choosd-strong', tint: 'bg-choosd/40 dark:bg-choosd/15', border: 'border-choosd-strong' },
     glyph: 'M25.75 14.3A9.9 9.9 0 1 0 15.3 25.88V14.3ZM15.8 25.9V23.5C15.8 20.6 18.1 18.3 21.5 18.3H25.63A9.9 9.9 0 0 1 15.8 25.9Z',
     icon: { bg: '#93a9fc', fill: 'text-[#141019]' },
-    steps: ['save', 'organize', 'tournament', 'budget'],
-    facts: ['ways', 'states', 'champion'],
-    roadmap: { next: ['priceWatch'], exploring: ['priceHistory', 'ai'] },
     page: {
       signupUrl: 'https://choosd.heavnd.com/register',
       loginUrl: 'https://choosd.heavnd.com/login',
@@ -70,9 +64,6 @@ export const APPS: HeavndApp[] = [
     accent: { bg: 'bg-meald-strong', text: 'text-meald-strong', tint: 'bg-meald/40 dark:bg-meald/15', border: 'border-meald-strong' },
     glyph: 'M5.7 6.6A10 8.7 0 0 1 15.7 15.3V25.4H5.7ZM26.3 6.6A10 8.7 0 0 0 16.3 15.3V25.4H26.3Z',
     icon: { bg: '#c1e5bc', fill: 'text-[#141019]' },
-    steps: ['recipes', 'products', 'week', 'shopping'],
-    facts: ['leftovers', 'perKg', 'prep'],
-    roadmap: { next: ['prices'], exploring: ['quality', 'ai'] },
     page: {
       signupUrl: 'https://meald.heavnd.com/register',
       loginUrl: 'https://meald.heavnd.com/login',
@@ -94,9 +85,6 @@ export const APPS: HeavndApp[] = [
     accent: { bg: 'bg-togethrd-strong', text: 'text-togethrd-strong', tint: 'bg-togethrd/40 dark:bg-togethrd/15', border: 'border-togethrd-strong' },
     glyph: 'M4.95 6.65H11.82A3.76 4 0 0 1 15.58 10.65V25.35H10.59V14.05A5.64 7.4 0 0 1 4.95 6.65ZM27.05 6.65H20.18A3.76 4 0 0 0 16.42 10.65V25.35H21.41V14.05A5.64 7.4 0 0 0 27.05 6.65Z',
     icon: { bg: '#fbbdd0', fill: 'text-[#141019]' },
-    steps: ['save', 'types', 'plan', 'done'],
-    facts: ['types', 'link', 'photos'],
-    roadmap: { next: ['push'], exploring: ['weather'] },
     page: {
       signupUrl: 'https://togethrd.heavnd.com/register',
       loginUrl: 'https://togethrd.heavnd.com/login',
@@ -118,9 +106,6 @@ export const APPS: HeavndApp[] = [
     accent: { bg: 'bg-simplfd-strong', text: 'text-simplfd-strong', tint: 'bg-simplfd/40 dark:bg-simplfd/15', border: 'border-simplfd-strong' },
     glyph: 'M13.6 6.2H26C26 11.5 23.5 15.17 18.5 15.17H15.82V16.55L13.6 16.4A5.1 5.1 0 0 1 8.5 11.3A5.1 5.1 0 0 1 13.6 6.2ZM6.27 16.95H16.18V15.55H18.8A5.15 5.15 0 0 1 18.8 25.85H6.27Z',
     icon: { bg: '#85cece', fill: 'text-[#141019]' },
-    steps: ['section', 'add', 'split', 'settle'],
-    facts: ['bank', 'cents', 'once'],
-    roadmap: { next: ['recurring', 'export'], exploring: ['bank', 'currency'] },
     page: {
       signupUrl: 'https://simplfd.heavnd.com/register',
       loginUrl: 'https://simplfd.heavnd.com/login',
@@ -139,15 +124,31 @@ export const APPS: HeavndApp[] = [
     accent: { bg: 'bg-progrsd-strong', text: 'text-progrsd-strong', tint: 'bg-progrsd/40 dark:bg-progrsd/15', border: 'border-progrsd-strong' },
     glyph: 'M7.64 6.31H19.4C23 6.31 25.37 9.1 25.37 11.7C25.37 15.1 23.6 18.63 20.6 18.63H12.89C9.61 18.63 8.01 20.02 7.64 21.66ZM7.64 25.63V23.69C8.01 21.45 10.01 19.76 12.89 19.76H18.17C17.61 23.05 15.45 25.63 12.25 25.63Z',
     icon: { bg: '#fcbb93', fill: 'text-[#141019]' },
-    steps: ['plan', 'today', 'train', 'progress'],
-    facts: ['tap', 'offline', 'noise'],
-    roadmap: { next: ['meald'], exploring: ['watch'] },
     page: {
       signupUrl: 'https://progrsd.heavnd.com/register',
       loginUrl: 'https://progrsd.heavnd.com/login',
       cases: ['coach', 'exam', 'switch', 'memory'],
       features: ['import', 'flexible', 'today', 'newPlan', 'templates', 'exercises', 'variants', 'workout', 'cardio', 'offline', 'progression', 'goals', 'records', 'body', 'calendar', 'print', 'transfer', 'prefs', 'everywhere'],
       faq: ['free', 'install', 'plan', 'offline', 'apps', 'social', 'data', 'languages', 'contact'],
+      // Gratis del todo, sin plan Pro preparado.
+      pro: false,
+      freemium: { free: [], pro: [] },
+    },
+  },
+  {
+    id: 'repasd',
+    name: 'Repasd',
+    url: 'https://repasd.heavnd.com',
+    accent: { bg: 'bg-repasd-strong', text: 'text-repasd-strong', tint: 'bg-repasd/60 dark:bg-repasd/15', border: 'border-repasd-strong' },
+    // El favicon de Repasd está en una rejilla de 512; aquí va dividido entre 16, como los demás.
+    glyph: 'M7.22 6.04H18.93A5.86 5.86 0 0 1 18.93 17.77H14.51V25.96H7.22ZM15.22 18.36A9.56 7.6 0 0 1 24.78 25.96H15.22Z',
+    icon: { bg: '#fbeba0', fill: 'text-[#141019]' },
+    page: {
+      signupUrl: 'https://repasd.heavnd.com/register',
+      loginUrl: 'https://repasd.heavnd.com/login',
+      cases: ['alone', 'pdf', 'mistakes', 'start'],
+      features: ['import', 'key', 'topic', 'spaced', 'mistakes', 'custom', 'study', 'block', 'progress', 'prompts', 'offline', 'everywhere'],
+      faq: ['free', 'install', 'exams', 'private', 'mock', 'data', 'languages', 'contact'],
       // Gratis del todo, sin plan Pro preparado.
       pro: false,
       freemium: { free: [], pro: [] },

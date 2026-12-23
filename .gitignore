@@ -7,3 +7,6 @@ frontend/.data/
 .DS_Store
 .env
 frontend/dist
+
+# Subconjuntos de fuentes de la portada: los genera scripts/fonts.mjs (npm install y npm run build)
+frontend/app/assets/fonts/

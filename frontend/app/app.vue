@@ -1,13 +1,14 @@
 <template>
   <div id="top" class="min-h-dvh overflow-x-clip">
     <a href="#main" class="btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">{{ t('nav.skip') }}</a>
-    <SiteHeader />
+    <SiteHeader v-if="!home" />
 
     <main id="main">
       <NuxtPage />
     </main>
 
-    <footer class="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+    <PortadaPie v-if="home" />
+    <footer v-else class="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
       <div class="grid gap-10 border-t border-ink/15 pt-10 md:grid-cols-12">
         <div class="md:col-span-5">
           <div class="flex items-center gap-3">
@@ -49,7 +50,14 @@
 import { faArrowUp } from '@fortawesome/free-solid-svg-icons'
 import frauncesItalic from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url'
 import frauncesNormal from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url'
-const { restore } = useTheme()
+import familjen from '~/assets/fonts/familjen-grotesk.woff2?url'
+import frauncesPortada from '~/assets/fonts/fraunces.woff2?url'
+
+const { restore, dark } = useTheme()
+const route = useRoute()
+
+// La portada tiene su propia cabecera (el panel de la semana), su pie y sus fuentes.
+const home = computed(() => stripLocale(route.path) === '/')
 
 // El HTML llega con tema SYSTEM; al montar se aplica el tema guardado. El idioma ya viene de la URL.
 onMounted(restore)
@@ -57,9 +65,12 @@ onMounted(restore)
 // <html lang> según el idioma de la URL: buscadores, lectores de pantalla y separación de palabras.
 useHead({
   htmlAttrs: { lang: locale },
+  // La barra del navegador, del color de lo que tiene debajo: el papel o, en la portada, el lila de su panel.
+  meta: [{ name: 'theme-color', content: () => home.value ? (dark.value ? '#201542' : '#a988f9') : (dark.value ? '#101012' : '#f6f5f2') }],
   // Los titulares (el LCP de cada página) van en Fraunces: precargar el subconjunto latino, redonda y
   // cursiva, evita el cambio de fuente tardío. Son los mismos ficheros con hash que referencia el CSS.
-  link: [frauncesNormal, frauncesItalic].map(href => ({ rel: 'preload', as: 'font', type: 'font/woff2', href, crossorigin: 'anonymous' as const })),
+  // En la portada, las dos del primer pantallazo: el panel y el martes.
+  link: () => (home.value ? [familjen, frauncesPortada] : [frauncesNormal, frauncesItalic]).map(href => ({ rel: 'preload', as: 'font', type: 'font/woff2', href, crossorigin: 'anonymous' as const })),
 })
 
 const year = new Date().getFullYear()
